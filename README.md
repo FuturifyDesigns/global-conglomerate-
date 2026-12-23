@@ -1,2 +1,71 @@
-# global-conglomerate-
-Management of global 
+# Global Conglomerate
+
+Responsive React catalogue for a Gaborone branding and printing business. Customers browse products, select quantities and send a consolidated quotation request by WhatsApp or email. There is no checkout or payment flow.
+
+## Included
+
+- 105 entries transcribed from the supplied catalogue and flyers, grouped into eight categories.
+- Individual product pages, searchable catalogue, persistent quotation list, quantity controls and contact channels.
+- Reference-based regenerated product packshots, with the original reference images retained in `public/originals`.
+- Homepage Christmas and Church Crossover collections, featured products and GSAP scroll reveals that respect reduced-motion preferences.
+- Responsive layouts, accessible navigation and a hash router compatible with GitHub Pages refreshes and product links.
+- Supabase staff CMS: password sign-in, staff authorization, product and collection CRUD, image uploads, homepage featuring, publish/hide controls and start/end dates. Shared editing requires the Supabase setup below.
+
+## Run locally
+
+Requires Node.js 22 or later.
+
+```sh
+npm ci
+npm run dev
+npm test
+npm run build
+```
+
+The Vite base path is `/global-conglomerate-/`. Keep it aligned with the repository name. Product links use `/#/product/product-id` beneath that base, so refreshes work on GitHub Pages.
+
+## Connect Supabase
+
+1. Create the Supabase project, then run `supabase/schema.sql` once in the SQL editor.
+2. Run `supabase/seed.sql` to import the catalogue. Existing IDs are preserved.
+3. Create a staff user under **Authentication → Users**. Disable public sign-ups if this project is only for staff.
+4. Assign editing access through the SQL editor:
+
+   ```sql
+   insert into public.app_admins (user_id) values ('YOUR-AUTH-USER-UUID');
+   ```
+
+5. For local development, copy `.env.example` to `.env.local` and supply the project URL and public anon key. Never put a service-role key in this frontend.
+6. In GitHub **Settings → Secrets and variables → Actions**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository secrets.
+7. In **Settings → Pages**, select **GitHub Actions** as the build source. Run the **Deploy catalogue** workflow or push to main.
+8. Staff access is available at `https://futurifydesigns.github.io/global-conglomerate-/#/admin`.
+
+The public site works from its bundled catalogue before Supabase is configured. Staff editing stays disabled and clearly shows setup instructions. Once connected, the database is authoritative; an empty database intentionally displays an empty catalogue until seeded.
+
+RLS permits public reads of published catalogue records. Only assigned staff can create, edit, delete or upload. Staff cannot assign their own role from the browser. A public revision counter drives updates even when an item is hidden or deleted, without exposing unpublished product data. A 30-second refresh and focus refresh recover missed realtime events. Collection visibility also updates every 30 seconds when a scheduled boundary passes.
+
+To verify a connected deployment, test two signed-in staff browsers and a signed-out customer browser: publish, edit, hide and delete a temporary product; upload a picture; create a dated special; verify changes in the customer catalogue; then remove the temporary entries. Confirm a non-staff account cannot write directly to the tables or storage.
+
+## Quotations and content
+
+Enquiries are prepared locally and handed to WhatsApp or the customer's email application. The customer must review and press send there. The site never claims a message has been sent automatically and does not store customer contact details in the database. Only product names and quantities are saved in local storage.
+
+The primary contact number `+267 74 169 179`, email `globalconglomerate25@gmail.com`, location and tagline come from the supplied introduction and branding flyers. `+267 75 395 553` appears on other flyers and is included as an alternate contact. Confirm the preferred contact with the business if these change.
+
+Some source flyers contain different prices for similar items. Displayed prices are guide prices, not binding quotations. No discounts, certifications, delivery promises, opening hours or street addresses were invented. Large-format printing has an ambiguous price unit in the source, so it is quoted on enquiry. Print items listed without a product picture use a typographic print-studio visual instead of invented product photographs. Image generation can vary logo details and geometry; original references remain available for production checks.
+
+`src/data.js` is the bundled fallback catalogue. After connection, update content in the CMS. To regenerate the seed SQL from bundled data:
+
+```sh
+node scripts/seed.mjs
+```
+
+Generated contact sheets are retained as PNGs in `public/products`; `scripts/prepare-assets.mjs` slices these into the separate optimised WebP packshots used by product cards. It never alters the original reference files. The mapping is recorded in `src/generated-images.json`.
+
+## Validation
+
+`npm test` verifies unique identities, category/image references, collection references, search filtering, scheduled visibility and quotation contents. `npm run build` builds the static site. `scripts/browser-check.mjs` checks all routes at desktop/tablet/mobile widths, horizontal overflow, images, mobile navigation, catalogue search, quotation encoding and local-list persistence using an installed Chrome. It uses a local development server on port 5173 and stores temporary screenshots outside the repository. Adapt the Chrome executable path for other machines.
+
+`scripts/visual-check.mjs` additionally verifies GSAP reveals while scrolling with motion enabled. `scripts/cms-check.mjs` verifies the staff UI against an intercepted API, including product create/edit/hide/delete, image upload, dated specials, sign-out and the non-staff access gate. For the latter, start a separate Vite server on port 5174 with `VITE_SUPABASE_URL=https://catalogue-test.supabase.co` and `VITE_SUPABASE_ANON_KEY=test-public-key`. The test intercepts that hostname; it does not use a real Supabase project or prove live RLS.
+
+Supabase deployment, live RLS and real staff accounts must be verified against the project once credentials are supplied. No live backend or inbox delivery is implied by local checks.

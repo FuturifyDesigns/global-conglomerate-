@@ -1,0 +1,6 @@
+export function visibleSpecials(specials, now=new Date()) {const time=now.getTime();return specials.filter(s=>s.active&&(!s.startsAt||new Date(s.startsAt).getTime()<=time)&&(!s.endsAt||new Date(s.endsAt).getTime()>=time));}
+export function filterProducts(products,{search='',category='all',collectionIds=null}={}) {const term=search.toLowerCase().trim(); return products.filter(p=>p.active&&(!collectionIds||collectionIds.includes(p.id))&&(category==='all'||p.category===category)&&(!term||`${p.name} ${p.description} ${p.specs.join(' ')}`.toLowerCase().includes(term)));}
+export function quoteMessage(items,details={}) {return ['Hello Global Conglomerate, I’d like to request a quotation.',...items.map(i=>`• ${i.name} — quantity: ${i.quantity}`),'',`Name: ${details.name||''}`,`Email: ${details.email||''}`,`Phone: ${details.phone||''}`,details.company?`Organisation: ${details.company}`:'',details.deadline?`Needed by: ${details.deadline}`:'',details.message?`Requirements: ${details.message}`:''].filter(Boolean).join('\n');}
+export const money=n=>n==null?'Price on enquiry':`P${Number(n).toLocaleString('en-BW')}`;
+export function asset(path){return /^https?:\/\//.test(path)?path:`${import.meta.env.BASE_URL}${path}`;}
+export function validImagePath(path){return typeof path==='string'&&(/^(originals|products)\/[a-zA-Z0-9._/-]+$/.test(path)||/^https:\/\//.test(path));}

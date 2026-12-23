@@ -1,0 +1,803 @@
+{
+  "christmas-collection": {
+    "src": "products/christmas-collection.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-collection": {
+    "src": "products/church-collection.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "telescopic-banner": {
+    "src": "products/telescopic-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "curvehead-banner": {
+    "src": "products/curvehead-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "sharkfin-banner": {
+    "src": "products/sharkfin-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "roll-up-banner": {
+    "src": "products/roll-up-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "gazebo": {
+    "src": "products/gazebo.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "teardrop-banner": {
+    "src": "products/teardrop-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "director-chair": {
+    "src": "products/director-chair.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "table-cloth": {
+    "src": "products/table-cloth.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "a-frame-banner": {
+    "src": "products/a-frame-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "banner-wall": {
+    "src": "products/banner-wall.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "pop-up-banner": {
+    "src": "products/pop-up-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "patio-umbrella": {
+    "src": "products/patio-umbrella.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "custom-t-shirt": {
+    "src": "products/custom-t-shirt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "polo-shirt": {
+    "src": "products/polo-shirt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "hoodie": {
+    "src": "products/hoodie.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "sweatshirt": {
+    "src": "products/sweatshirt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "branded-jacket": {
+    "src": "products/branded-jacket.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "sleeveless-body-warmer": {
+    "src": "products/sleeveless-body-warmer.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "padded-jacket": {
+    "src": "products/padded-jacket.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "fleece-jacket": {
+    "src": "products/fleece-jacket.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "bomber-jacket": {
+    "src": "products/bomber-jacket.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "sublimated-shirt": {
+    "src": "products/sublimated-shirt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "custom-bucket-hat": {
+    "src": "products/custom-bucket-hat.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "cap": {
+    "src": "products/cap.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "mug": {
+    "src": "products/mug.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "tumbler": {
+    "src": "products/tumbler.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "pen": {
+    "src": "products/pen.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "keyholder": {
+    "src": "products/keyholder.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "wristband": {
+    "src": "products/wristband.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "lanyard": {
+    "src": "products/lanyard.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "usb-drive": {
+    "src": "products/usb-drive.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "hand-umbrella": {
+    "src": "products/hand-umbrella.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "notebook": {
+    "src": "products/notebook.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "award": {
+    "src": "products/award.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "tote-bag": {
+    "src": "products/tote-bag.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "backpack": {
+    "src": "products/backpack.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "pvc-banner": {
+    "src": "products/pvc-banner.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "vehicle-magnetics": {
+    "src": "products/vehicle-magnetics.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "vehicle-branding": {
+    "src": "products/vehicle-branding.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "abs-board": {
+    "src": "products/abs-board.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "chromadek-sign": {
+    "src": "products/chromadek-sign.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "perspex-sign": {
+    "src": "products/perspex-sign.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "correx-board": {
+    "src": "products/correx-board.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "canvas-print": {
+    "src": "products/canvas-print.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "stamp": {
+    "src": "products/stamp.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "shoulder-bag": {
+    "src": "products/shoulder-bag.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "waist-bag": {
+    "src": "products/waist-bag.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "drawstring-bag": {
+    "src": "products/drawstring-bag.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "safari-hat": {
+    "src": "products/safari-hat.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "straw-hat": {
+    "src": "products/straw-hat.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "scarves": {
+    "src": "products/scarves.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "ties": {
+    "src": "products/ties.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "safety-vest": {
+    "src": "products/safety-vest.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "overalls": {
+    "src": "products/overalls.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "reflective-jacket": {
+    "src": "products/reflective-jacket.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "helmet": {
+    "src": "products/helmet.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "safety-goggles": {
+    "src": "products/safety-goggles.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "counter-table": {
+    "src": "products/counter-table.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "brochure-stand": {
+    "src": "products/brochure-stand.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "x-frame": {
+    "src": "products/x-frame.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "lunch-case": {
+    "src": "products/lunch-case.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "lighter": {
+    "src": "products/lighter.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "usb-drive-white": {
+    "src": "products/usb-drive-white.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "bucket-hat": {
+    "src": "products/bucket-hat.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "straw-hat-alt": {
+    "src": "products/straw-hat-alt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "sublimated-vest": {
+    "src": "products/sublimated-vest.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "gift-hamper": {
+    "src": "products/gift-hamper.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "corporate-shirt": {
+    "src": "products/corporate-shirt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "scarves-alt": {
+    "src": "products/scarves-alt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "work-gloves": {
+    "src": "products/work-gloves.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "embroidery": {
+    "src": "products/embroidery.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "sublimation": {
+    "src": "products/sublimation.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "screen-printing": {
+    "src": "products/screen-printing.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "dtf-print": {
+    "src": "products/dtf-print.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "large-format": {
+    "src": "products/large-format.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "helmet-alt": {
+    "src": "products/helmet-alt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "safety-goggles-alt": {
+    "src": "products/safety-goggles-alt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "work-shirt": {
+    "src": "products/work-shirt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-shirt": {
+    "src": "products/church-shirt.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-bucket": {
+    "src": "products/church-bucket.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-vest": {
+    "src": "products/church-vest.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-cap": {
+    "src": "products/church-cap.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-lanyard": {
+    "src": "products/church-lanyard.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-wristband": {
+    "src": "products/church-wristband.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-pen": {
+    "src": "products/church-pen.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-shirt-detail": {
+    "src": "products/church-shirt-detail.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  },
+  "church-wristband-detail": {
+    "src": "products/church-wristband-detail.webp",
+    "rect": [
+      0,
+      0,
+      100,
+      100
+    ]
+  }
+}
