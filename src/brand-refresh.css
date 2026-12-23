@@ -1,0 +1,72 @@
+/* Shared brand artwork stays behind content and never receives pointer input. */
+#root{position:relative;isolation:isolate}
+.scroll-artwork{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+.scroll-artwork>svg{display:block;width:100%;height:100%;overflow:visible}
+.scroll-artwork path,.scroll-artwork circle{vector-effect:non-scaling-stroke}
+.scroll-artwork .art-blue{stroke:#007eb5;stroke-width:1.7;opacity:.19}
+.scroll-artwork .art-red{stroke:#ef2636;stroke-width:1.7;opacity:.15}
+.scroll-artwork .art-fine{stroke-width:.8;opacity:.13}
+.scroll-artwork .art-connector{stroke-width:.8;opacity:.08}
+.scroll-artwork .art-orbit{stroke:#007eb5;stroke-width:.7;opacity:.1}
+.scroll-artwork .art-diamonds{stroke:#008ec1;stroke-width:1;opacity:.15}
+.scroll-artwork .art-diamonds path:nth-child(2){stroke:#ef2636}
+.scroll-artwork .art-nodes{fill:#007eb5;opacity:.3}
+.scroll-artwork .art-nodes circle:nth-child(even){fill:#ef2636}
+.featured-section{background:rgba(247,247,243,.83)}
+.closing{background:rgba(233,242,243,.9)}
+footer{background-image:linear-gradient(125deg,transparent 77%,#0186b70b 77.1%,#0186b70b 83%,transparent 83.1%),linear-gradient(55deg,transparent 18%,#ee263609 18.1%,#ee263609 18.4%,transparent 18.5%)}
+
+/* Real brand artwork, exported from the restored transparent source. */
+.brand-lockup{display:inline-flex!important;gap:12px;align-items:center;margin:0!important;line-height:1}
+.brand .brand-lockup img,.brand-lockup img{display:block;background:none;border-radius:0;object-fit:contain;max-width:none;flex-shrink:0}
+.brand .logo-emblem,.brand-lockup .logo-emblem{width:46px;height:46px}
+.brand .logo-wordmark,.brand-lockup .logo-wordmark{width:148px;height:55px}
+.footer-brand{display:inline-block}
+.footer-brand .brand-lockup{gap:14px}
+.footer-brand .logo-wordmark{width:162px;height:60px}
+.brand-lockup.inverse .logo-wordmark{filter:brightness(0) invert(1)}
+.footer-brand .logo-emblem{width:47px;height:47px}
+.whatsapp-icon{display:inline-block;flex-shrink:0;vertical-align:middle}
+.whatsapp-float .whatsapp-icon{width:25px;height:28px}
+
+/* Darken compositing removes the multiply-created grey rectangles. */
+.hero-shirt .visual,.hero-mini .visual,.category-card>.visual,.product-photo .visual,.detail-media>.visual,.about-image .visual,.quote-item>.visual,.admin-row>.visual,.image-editor>.visual{mix-blend-mode:darken}
+.detail-media>.visual,.quote-item>.visual,.admin-row>.visual,.image-editor>.visual{isolation:auto}
+.special-card .visual{mix-blend-mode:darken}
+.product-photo,.detail-media>.visual,.quote-item>.visual{background:#eeefeb}
+
+.brand-marquee{position:relative;border-block:1px solid #dce2e1;background:rgba(255,255,255,.88);overflow:hidden;padding-left:57px}
+.marquee-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:brand-marquee-travel 38s linear infinite;will-change:transform}
+.marquee-group{display:flex;align-items:center;flex-shrink:0;gap:54px;padding:25px 27px;white-space:nowrap}
+.marquee-group>span{display:inline-flex;align-items:center;gap:27px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#53646f}
+.marquee-group svg{color:#007eb5}
+.marquee-group>span:nth-child(even) svg{color:#ec2d36}
+.marquee-toggle{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:27px;height:27px;border:1px solid #dce2e1;background:#fff;border-radius:50%;display:grid;place-items:center;color:#637782}
+.marquee-toggle::after{content:'';position:absolute;inset:-8px;border-radius:50%}
+.brand-marquee[data-paused=true] .marquee-track{animation-play-state:paused}
+@keyframes brand-marquee-travel{to{transform:translateX(-50%)}}
+@media(hover:hover){.brand-marquee:hover .marquee-track{animation-play-state:paused}}
+@media(max-width:980px){.nav nav{top:100%}}
+@media(max-width:720px){
+ .brand-lockup{gap:9px}
+ .brand .logo-emblem{width:33px;height:33px}
+ .brand .logo-wordmark{width:112px;height:42px}
+ .scroll-artwork .art-connector{opacity:.055}
+ .scroll-artwork .art-blue{opacity:.16}
+ .scroll-artwork .art-red{opacity:.13}
+ .marquee-group{gap:34px;padding:21px 17px}
+ .marquee-group>span{font-size:9px;gap:17px}
+ .brand-marquee{padding-left:46px}
+ .marquee-toggle{left:10px;width:25px;height:25px}
+ .footer-brand .logo-wordmark{width:147px;height:55px}
+}
+@media(max-width:390px){.brand-lockup{gap:7px}.brand .logo-emblem{width:29px;height:29px}.brand .logo-wordmark{width:99px;height:37px}}
+@media(prefers-reduced-motion:reduce){
+ .marquee-track{animation:none;width:100%;will-change:auto}
+ .marquee-group{width:100%;white-space:normal;flex-wrap:wrap;justify-content:center;gap:15px 23px;padding:18px}
+ .marquee-group[aria-hidden=true],.marquee-toggle{display:none}
+ .brand-marquee{padding-left:0}
+ .scroll-artwork [data-draw]{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+ .scroll-artwork{opacity:.65}
+}
