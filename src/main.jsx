@@ -4,7 +4,7 @@ import {HashRouter,Routes,Route,Link,NavLink,useLocation} from 'react-router-dom
 import {Menu,X,ArrowUpRight,ClipboardList,MessageCircle,MapPin,Phone,Mail} from 'lucide-react';
 import {StoreProvider,useStore} from './store';
 import {Home,Catalogue,Product,Specials,About,Contact,Quotation,NotFound} from './pages';
-const Admin=lazy(()=>import('./Admin')); 
+const Admin=lazy(()=>import('./Admin'));
 import {contact} from './data';
 import {asset} from './utils';
 import './styles.css';
