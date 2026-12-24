@@ -1,4 +1,4 @@
-export const PUBLIC_SITE='https://futurifydesigns.github.io/global-conglomerate-/';
+export const PUBLIC_SITE='https://globalconglomerate.co.bw/';
 export const ENQUIRY_EMAIL='info@globalconglomerate.co.bw';
 const money=value=>value==null?'Price on quotation':`P${Number(value).toLocaleString('en-BW',{maximumFractionDigits:2})}`;
 export const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

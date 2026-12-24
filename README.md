@@ -23,7 +23,7 @@ npm test
 npm run build
 ```
 
-The Vite base path is `/global-conglomerate-/`. Keep it aligned with the repository name. Product links use `/#/product/product-id` beneath that base, so refreshes work on GitHub Pages.
+The Vite base path is relative (`./`) so the catalogue works on GitHub Pages and on `https://globalconglomerate.co.bw`. Product links use `/#/product/product-id`, so refreshes work on GitHub Pages.
 
 ## Connect Supabase
 
@@ -79,7 +79,7 @@ The public quotation and contact forms call `send-enquiry`. The function validat
 
 Apply `supabase/enquiries.sql` and deploy `supabase/functions/send-enquiry` with JWT verification disabled (staff-only actions verify staff membership within the function). Public requests do not require an account.
 
-Email setup can be completed later: verify the sender domain with Resend, then add the `RESEND_API_KEY` secret. Optional `ENQUIRY_FROM` and `ENQUIRY_TO` default to info@globalconglomerate.co.bw. New requests then send the branded, itemised HTML and plain-text email automatically. Existing requests remain in the inbox as `email_pending`; staff can use **Send pending emails** after setup. A saved request is acknowledged as received without falsely claiming email delivery.
+Email delivery uses Brevo. Authenticate `globalconglomerate.co.bw` in Brevo, then add the `BREVO_API_KEY` secret. `ENQUIRY_FROM` defaults to `Global Conglomerate <info@globalconglomerate.co.bw>` and `ENQUIRY_TO` defaults to `globalconglomerate25@gmail.com`. Until the domain finishes authentication, delivery falls back to the verified Gmail sender. New requests then send the branded, itemised HTML and plain-text email automatically. Existing requests remain in the inbox as `email_pending`; staff can use **Send pending emails** after setup. A saved request is acknowledged as received without falsely claiming email delivery.
 
 Generated catalogue images are illustrative branded mockups. Existing guide prices are preserved; products without a supplied price display Price on enquiry. `scripts/prepare-visuals.mjs` prepares genuine transparent packshots and versioned image paths. `node scripts/polish-check.mjs` checks all catalogue images, mobile routes, validation and request submission; `node scripts/scroll-polish-check.mjs` checks scrolling and hover motion.
 

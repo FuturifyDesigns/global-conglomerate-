@@ -10,7 +10,7 @@
 .product-bottom{margin-top:16px;gap:10px;align-items:center}.price-label{display:flex;flex-direction:column;gap:5px;background:#e9f3f7;border-radius:4px;padding:9px 12px;color:#006b97;min-width:0}
 .price-label small{font-size:10px!important;letter-spacing:.06em;text-transform:uppercase;color:#527486!important}.price-label strong{font-size:23px;line-height:1.2;letter-spacing:-.035em;font-weight:700}
 .price-on-request{padding:10px 11px;background:#f0f3ee}.price-on-request strong{font-size:15px;letter-spacing:-.015em;line-height:1.4;color:#324750}
-.add-button{width:37px;height:37px}.card-enquiry{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid #d9e1df;padding:16px 0 10px;margin-top:4px;font-size:12px;color:#486877}
+.add-button{width:37px;height:37px}.card-request,.card-enquiry{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0 8px;font-size:12px}.card-request{margin-top:8px;border-top:1px solid #d9e1df;color:#0b6f94;font-weight:600}.card-enquiry{border-bottom:1px solid #d9e1df;padding-bottom:10px;color:#486877}
 .price-note{font-size:12px;line-height:1.8}.special-copy>.eyebrow{font-size:10px}.special-copy>p:not(.eyebrow){font-size:14px}.special-copy .text-link{font-size:12px}
 .process-section>div>p:not(.eyebrow){font-size:15px}.process-step h3{font-size:19px}.process-step p{font-size:14px}.process-step>span{font-size:13px}
 .marquee-group>span{font-size:11px;gap:24px}.marquee-group svg{width:23px;height:23px}

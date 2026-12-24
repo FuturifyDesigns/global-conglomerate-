@@ -13,7 +13,7 @@ export function RequestPreview({record}){return <section className="request-prev
 export default function RequestForm({items=[],initialType='quotation',initialTopic='',heading='Tell us about your project'}){
  const [type,setType]=useState(initialType),[details,setDetails]=useState({name:'',email:'',phone:'',company:'',deadline:'',message:'',topic:initialTopic}),[errors,setErrors]=useState({}),[busy,setBusy]=useState(false),[receipt,setReceipt]=useState(null),[deliveryError,setDeliveryError]=useState(''),[website,setWebsite]=useState('');
  const identity=useRef({id:crypto.randomUUID(),signature:''}),autoMessage=useRef(''),[createdAt]=useState(()=>new Date().toISOString());
- const summary=items.map(i=>`${i.quantity} × ${i.name}`).join('\n');
+ const summary=items.map(i=>type==='enquiry'?i.name:`${i.quantity} × ${i.name}`).join('\n');
  useEffect(()=>setType(initialType),[initialType]);
  useEffect(()=>{const text=items.length?`I would like ${type==='enquiry'?'more information about':'a quotation for'} ${items.map(i=>i.name).join(', ')}. Please confirm branding options, availability and timing.`:'',previous=autoMessage.current;setDetails(current=>(!current.message||current.message===previous)?{...current,message:text}:current);autoMessage.current=text;},[summary,type]);
  const customer=normaliseCustomer(details);
