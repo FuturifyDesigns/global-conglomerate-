@@ -67,7 +67,7 @@ Generated contact sheets are retained as PNGs in `public/products`; `scripts/pre
 
 `npm test` verifies unique identities, category/image references, collection references, search filtering, scheduled visibility and quotation contents. `npm run build` builds the static site. `scripts/browser-check.mjs` checks all routes at desktop/tablet/mobile widths, horizontal overflow, images, mobile navigation, catalogue search, quotation encoding and local-list persistence using an installed Chrome. It uses a local development server on port 5173 and stores temporary screenshots outside the repository. Adapt the Chrome executable path for other machines.
 
-`scripts/visual-check.mjs` additionally verifies GSAP reveals while scrolling with motion enabled. `scripts/cms-check.mjs` verifies the staff UI against an intercepted API, including product create/edit/hide/delete, image upload, dated specials, sign-out and the non-staff access gate. For the latter, start a separate Vite server on port 5174 with `VITE_SUPABASE_URL=https://catalogue-test.supabase.co` and `VITE_SUPABASE_ANON_KEY=test-public-key`. The test intercepts that hostname; it does not use a real Supabase project or prove live RLS.
+`scripts/visual-check.mjs` additionally verifies GSAP reveals while scrolling with motion enabled. The current staff integration suite is `scripts/live-cms-check.mjs` (also available as `scripts/cms-check.mjs`), described below.
 
 `scripts/brand-check.mjs` verifies bidirectional artwork progress, marquee pause/resume, reduced motion, brand assets and responsive overflow. Set `CATALOGUE_TEST_URL` to check a deployed site. Product imagery uses darken compositing to avoid multiplied grey rectangles; the two collection images have genuine transparent backgrounds. `scripts/prepare-brand.mjs` exports the restored logo and favicon variants, and `scripts/prepare-assets.mjs` preserves the transparent collection overrides. WhatsApp icon attribution is in `THIRD_PARTY_NOTICES.md`.
 
@@ -82,3 +82,13 @@ Apply `supabase/enquiries.sql` and deploy `supabase/functions/send-enquiry` with
 Email setup can be completed later: verify the sender domain with Resend, then add the `RESEND_API_KEY` secret. Optional `ENQUIRY_FROM` and `ENQUIRY_TO` default to info@globalconglomerate.co.bw. New requests then send the branded, itemised HTML and plain-text email automatically. Existing requests remain in the inbox as `email_pending`; staff can use **Send pending emails** after setup. A saved request is acknowledged as received without falsely claiming email delivery.
 
 Generated catalogue images are illustrative branded mockups. Existing guide prices are preserved; products without a supplied price display Price on enquiry. `scripts/prepare-visuals.mjs` prepares genuine transparent packshots and versioned image paths. `node scripts/polish-check.mjs` checks all catalogue images, mobile routes, validation and request submission; `node scripts/scroll-polish-check.mjs` checks scrolling and hover motion.
+
+### Editing on the live website
+
+Sign in at `#/admin`, then choose **Edit live catalogue** or **Edit homepage specials**. Staff-only Edit buttons open an editor over the current page. The staff toolbar adds products or specials and switches to customer preview mode. Hidden entries remain available in the staff inventory. The same editor creates, updates, publishes, unpublishes and deletes entries, with confirmation for permanent deletion and a timestamp check against concurrent edits.
+
+Upload JPG, PNG or WebP pictures directly. The editor previews **Fit whole picture** or **Fill and crop**, with zoom and position controls. It publishes an optimised WebP to Supabase Storage, using a unique URL so changed pictures are visible immediately. Product images are 1200px square; collection images use a 1.4:1 frame. Image URL entry is no longer needed.
+
+All active scheduled specials appear on the homepage. The public revision subscription updates insert, edit, hide and delete changes across connected browsers, with polling and focus refresh as fallbacks.
+
+Run `node scripts/compact-check.mjs` for sidebar scrolling and hover/layout checks. `scripts/live-cms-check.mjs` uses an environment-provided Supabase management token to create an isolated temporary staff account and QA entries, exercises real CRUD, upload/cropping, conflict handling and two-browser realtime updates, then cleans up its temporary data. Never commit a management or service key.
