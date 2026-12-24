@@ -1,6 +1,6 @@
 import {useLayoutEffect,useRef,useState} from 'react';
 import {useLocation} from 'react-router-dom';
-import {Pause,Play} from 'lucide-react';
+import {Pause,Play,Shirt,Gift,Flag,Printer,Backpack,ShieldCheck} from 'lucide-react';
 import gsap from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
@@ -45,5 +45,5 @@ export function ScrollArtwork(){
  </svg></div>;
 }
 
-const range=['Branded clothing','Corporate gifts','Banners & displays','Signage & print','Bags & accessories','Workwear & PPE'];
-export function BrandMarquee(){const [paused,setPaused]=useState(false);return <section className="brand-marquee" aria-label="Our product range" data-paused={paused}><div className="marquee-window"><div className="marquee-track">{[0,1].map(copy=><div key={copy} className="marquee-group" aria-hidden={copy===1?true:undefined}>{range.map(item=><span key={item}><BrandStar size={18}/>{item}</span>)}</div>)}</div></div><button className="marquee-toggle" aria-label={paused?'Resume product marquee':'Pause product marquee'} aria-pressed={paused} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={13}/>:<Pause size={13}/>}</button></section>;}
+const range=[['Branded clothing',Shirt],['Corporate gifts',Gift],['Banners & displays',Flag],['Signage & print',Printer],['Bags & accessories',Backpack],['Workwear & PPE',ShieldCheck]];
+export function BrandMarquee(){const [paused,setPaused]=useState(false);return <section className="brand-marquee" aria-label="Our product range" data-paused={paused}><div className="marquee-window"><div className="marquee-track">{[0,1].map(copy=><div key={copy} className="marquee-group" aria-hidden={copy===1?true:undefined}>{range.map(([label,Icon])=><span key={label}><Icon size={22} strokeWidth={1.5} aria-hidden="true"/>{label}</span>)}</div>)}</div></div><button className="marquee-toggle" aria-label={paused?'Resume product marquee':'Pause product marquee'} aria-pressed={paused} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={13}/>:<Pause size={13}/>}</button></section>;}

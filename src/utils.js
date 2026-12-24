@@ -3,4 +3,4 @@ export function filterProducts(products,{search='',category='all',collectionIds=
 export function quoteMessage(items,details={}) {return ['Hello Global Conglomerate, I’d like to request a quotation.',...items.map(i=>`• ${i.name} — quantity: ${i.quantity}`),'',`Name: ${details.name||''}`,`Email: ${details.email||''}`,`Phone: ${details.phone||''}`,details.company?`Organisation: ${details.company}`:'',details.deadline?`Needed by: ${details.deadline}`:'',details.message?`Requirements: ${details.message}`:''].filter(Boolean).join('\n');}
 export const money=n=>n==null?'Price on enquiry':`P${Number(n).toLocaleString('en-BW')}`;
 export function asset(path){return /^https?:\/\//.test(path)?path:`${import.meta.env.BASE_URL}${path}`;}
-export function validImagePath(path){return typeof path==='string'&&(/^(originals|products)\/[a-zA-Z0-9._/-]+$/.test(path)||/^https:\/\//.test(path));}
+export function validImagePath(path){return typeof path==='string'&&(/^(originals|products|media)\/[a-zA-Z0-9._/-]+$/.test(path)||/^https:\/\//.test(path));}

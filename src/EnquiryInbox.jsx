@@ -1,0 +1,12 @@
+import {useEffect,useState} from 'react';
+import {supabase} from './store';
+import {RequestPreview} from './RequestForm';
+export default function EnquiryInbox(){
+ const [rows,setRows]=useState([]),[selected,setSelected]=useState(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
+ async function load(){const {data,error}=await supabase.from('enquiries').select('*').order('created_at',{ascending:false}).limit(200);if(error)setMessage(error.message);else setRows(data||[]);}
+ useEffect(()=>{load();const channel=supabase.channel('staff-enquiries').on('postgres_changes',{event:'*',schema:'public',table:'enquiries'},load).subscribe();return()=>{supabase.removeChannel(channel);};},[]);
+ async function retry(){setBusy(true);const {data,error}=await supabase.functions.invoke('send-enquiry',{body:{action:'deliver_pending'}});let detail=data?.error;if(error?.context)try{detail=(await error.context.json()).error;}catch{}setMessage(detail||error?.message||`${data.sent} pending emails sent.`);await load();setBusy(false);}
+ async function close(row){const {error}=await supabase.from('enquiries').update({status:'closed'}).eq('id',row.id);setMessage(error?.message||'Request marked handled.');await load();setSelected(null);}
+ const current=rows.find(r=>r.id===selected);
+ return <div className="enquiry-inbox"><div className="editor-heading"><div><h2>Customer requests</h2><p>Requests are saved here immediately. Email delivery remains pending until the email service is connected.</p></div><button className="button outline" disabled={busy} onClick={retry}>{busy?'Sending…':'Send pending emails'}</button></div>{message&&<p role="status" className="form-hint">{message}</p>}<div className="inbox-layout"><div>{!rows.length&&<p>No enquiries yet.</p>}{rows.map(row=><button key={row.id} className={`inbox-row ${row.id===selected?'active':''}`} onClick={()=>setSelected(row.id)}><strong>{row.customer.name}</strong><span>{row.reference}</span><small>{new Date(row.created_at).toLocaleString('en-GB')} · {row.status.replaceAll('_',' ')}</small><span>{row.items.length} products · {row.type}</span></button>)}</div><div>{current?<><RequestPreview record={current}/><button className="button dark" onClick={()=>close(current)} disabled={current.status==='closed'}>{current.status==='closed'?'Handled':'Mark handled'}</button></>:<p>Select a request to see customer details and the itemised product list.</p>}</div></div></div>;
+}

@@ -72,3 +72,13 @@ Generated contact sheets are retained as PNGs in `public/products`; `scripts/pre
 `scripts/brand-check.mjs` verifies bidirectional artwork progress, marquee pause/resume, reduced motion, brand assets and responsive overflow. Set `CATALOGUE_TEST_URL` to check a deployed site. Product imagery uses darken compositing to avoid multiplied grey rectangles; the two collection images have genuine transparent backgrounds. `scripts/prepare-brand.mjs` exports the restored logo and favicon variants, and `scripts/prepare-assets.mjs` preserves the transparent collection overrides. WhatsApp icon attribution is in `THIRD_PARTY_NOTICES.md`.
 
 The deployment is connected to Supabase project `qmtabjcgriuqcpkpjzie`. On 23 December 2026, live checks confirmed staff sign-in, rejection of anonymous and non-staff writes, rejection of staff self-assignment, protected image uploads, product publish/hide visibility and revision-based realtime delivery. Temporary verification data was removed. The password-change control lets staff replace their initial password from the CMS. Inbox delivery remains a customer action in WhatsApp or their email application.
+
+### Automatic enquiries and branded email
+
+The public quotation and contact forms call `send-enquiry`. The function validates requests, looks up canonical catalogue prices and images, rate limits submissions and saves requests in a private staff inbox. Staff can view them at `#/admin` under **Enquiries**. Customer details are never publicly readable.
+
+Apply `supabase/enquiries.sql` and deploy `supabase/functions/send-enquiry` with JWT verification disabled (staff-only actions verify staff membership within the function). Public requests do not require an account.
+
+Email setup can be completed later: verify the sender domain with Resend, then add the `RESEND_API_KEY` secret. Optional `ENQUIRY_FROM` and `ENQUIRY_TO` default to info@globalconglomerate.co.bw. New requests then send the branded, itemised HTML and plain-text email automatically. Existing requests remain in the inbox as `email_pending`; staff can use **Send pending emails** after setup. A saved request is acknowledged as received without falsely claiming email delivery.
+
+Generated catalogue images are illustrative branded mockups. Existing guide prices are preserved; products without a supplied price display Price on enquiry. `scripts/prepare-visuals.mjs` prepares genuine transparent packshots and versioned image paths. `node scripts/polish-check.mjs` checks all catalogue images, mobile routes, validation and request submission; `node scripts/scroll-polish-check.mjs` checks scrolling and hover motion.
