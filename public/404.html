@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Global Conglomerate</title>
+  <script>
+    (function () {
+      var path = location.pathname || '/';
+      var search = location.search || '';
+      if (/\/admin\/?$/.test(path)) {
+        location.replace('/#/admin' + search);
+        return;
+      }
+      location.replace('/#' + path + search);
+    })();
+  </script>
+</head>
+<body></body>
+</html>

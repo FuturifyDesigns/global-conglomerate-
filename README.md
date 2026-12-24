@@ -39,7 +39,7 @@ The Vite base path is relative (`./`) so the catalogue works on GitHub Pages and
 5. For local development, copy `.env.example` to `.env.local` and supply the project URL and public anon key. Never put a service-role key in this frontend.
 6. In GitHub **Settings → Secrets and variables → Actions**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as repository secrets.
 7. In **Settings → Pages**, select **GitHub Actions** as the build source. Run the **Deploy catalogue** workflow or push to main.
-8. Staff access is available at `https://futurifydesigns.github.io/global-conglomerate-/#/admin`.
+8. Staff access is available at `https://globalconglomerate.co.bw/admin`.
 
 The public site works from its bundled catalogue before Supabase is configured. Staff editing stays disabled and clearly shows setup instructions. Once connected, the database is authoritative; an empty database intentionally displays an empty catalogue until seeded.
 
@@ -51,7 +51,7 @@ To verify a connected deployment, test two signed-in staff browsers and a signed
 
 Enquiries are prepared locally and handed to WhatsApp or the customer's email application. The customer must review and press send there. The site never claims a message has been sent automatically and does not store customer contact details in the database. Only product names and quantities are saved in local storage.
 
-The primary contact number `+267 74 169 179`, email `globalconglomerate25@gmail.com`, location and tagline come from the supplied introduction and branding flyers. `+267 75 395 553` appears on other flyers and is included as an alternate contact. Confirm the preferred contact with the business if these change.
+The primary contact number `+267 74 169 179`, email `globalconglomerate25@gmail.com`, location and tagline come from the supplied introduction and branding flyers. WhatsApp uses `+267 75 395 553`. Confirm the preferred contact with the business if these change.
 
 Some source flyers contain different prices for similar items. Displayed prices are guide prices, not binding quotations. No discounts, certifications, delivery promises, opening hours or street addresses were invented. Large-format printing has an ambiguous price unit in the source, so it is quoted on enquiry. Print items listed without a product picture use a typographic print-studio visual instead of invented product photographs. Image generation can vary logo details and geometry; original references remain available for production checks.
 
@@ -75,7 +75,7 @@ The deployment is connected to Supabase project `qmtabjcgriuqcpkpjzie`. On 23 De
 
 ### Automatic enquiries and branded email
 
-The public quotation and contact forms call `send-enquiry`. The function validates requests, looks up canonical catalogue prices and images, rate limits submissions and saves requests in a private staff inbox. Staff can view them at `#/admin` under **Enquiries**. Customer details are never publicly readable.
+The public quotation and contact forms call `send-enquiry`. The function validates requests, looks up canonical catalogue prices and images, rate limits submissions and saves requests in a private staff inbox. Staff can view them at `/admin` under **Enquiries**. Customer details are never publicly readable.
 
 Apply `supabase/enquiries.sql` and deploy `supabase/functions/send-enquiry` with JWT verification disabled (staff-only actions verify staff membership within the function). Public requests do not require an account.
 
@@ -85,7 +85,7 @@ Generated catalogue images are illustrative branded mockups. Existing guide pric
 
 ### Editing on the live website
 
-Sign in at `#/admin`, then choose **Edit live catalogue** or **Edit homepage specials**. Staff-only Edit buttons open an editor over the current page. The staff toolbar adds products or specials and switches to customer preview mode. Hidden entries remain available in the staff inventory. The same editor creates, updates, publishes, unpublishes and deletes entries, with confirmation for permanent deletion and a timestamp check against concurrent edits.
+Sign in at `/admin`, then choose **Edit live catalogue** or **Edit homepage specials**. Staff-only Edit buttons open an editor over the current page. The staff toolbar adds products or specials and switches to customer preview mode. Hidden entries remain available in the staff inventory. The same editor creates, updates, publishes, unpublishes and deletes entries, with confirmation for permanent deletion and a timestamp check against concurrent edits.
 
 Upload JPG, PNG or WebP pictures directly. The editor previews **Fit whole picture** or **Fill and crop**, with zoom and position controls. It publishes an optimised WebP to Supabase Storage, using a unique URL so changed pictures are visible immediately. Product images are 1200px square; collection images use a 1.4:1 frame. Image URL entry is no longer needed.
 

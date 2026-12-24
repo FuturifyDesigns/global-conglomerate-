@@ -24,7 +24,7 @@ await page.getByRole('button',{name:'Open menu',exact:true}).click();await page.
 await page.getByRole('searchbox',{name:'Search products'}).fill('gazebo');await expect(page.locator('.product-card')).toHaveCount(1);
 await page.getByRole('button',{name:'Add Branded gazebo to quotation'}).click();
 await page.goto(base+'#/quotation',{waitUntil:'networkidle'});await page.getByLabel('Your name').fill('QA Client');await page.getByLabel('Email address').fill('client@example.com');await page.getByLabel('Tell us about your project').fill('Two branded gazebos for an event');await page.getByRole('spinbutton',{name:'Quantity for Branded gazebo'}).fill('2');await page.getByRole('button',{name:'Prepare my enquiry'}).click();
-const href=await page.getByRole('link',{name:'Continue to WhatsApp'}).getAttribute('href');assert.match(decodeURIComponent(href),/Branded gazebo — quantity: 2/);assert.match(decodeURIComponent(href),/client@example.com/);assert.match(href,/wa.me\/26774169179/);
+const href=await page.getByRole('link',{name:'Continue to WhatsApp'}).getAttribute('href');assert.match(decodeURIComponent(href),/Branded gazebo — quantity: 2/);assert.match(decodeURIComponent(href),/client@example.com/);assert.match(href,/wa.me\/26775395553/);
 await page.screenshot({path:'../qa/quotation-mobile.png',fullPage:true});
 await page.reload({waitUntil:'networkidle'});assert.equal(await page.getByRole('spinbutton',{name:'Quantity for Branded gazebo'}).inputValue(),'2');
 await page.getByRole('button',{name:'Remove Branded gazebo'}).click();assert.ok(await page.getByText('Your list is ready for ideas.').isVisible());
